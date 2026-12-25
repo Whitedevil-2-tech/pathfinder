@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinder DSA Visualizer</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div id="stats" aria-live="polite">
+    <div class="stats-title">Live Stats</div>
+    <p>Visited: <span id="visited">0</span></p>
+    <p>Path Length: <span id="pathLen">0</span></p>
+    <p>Path Cost: <span id="pathCost">0</span></p>
+    <p>Time: <span><span id="time">0.00</span> ms</span></p>
+  </div>
+
+  <header class="app-header">
+    <h1>Pathfinder <span class="accent">DSA Visualizer</span></h1>
+    <p class="subtitle">Draw walls or weights, drag Start &amp; End nodes, and visualize or compare shortest-path algorithms.</p>
+  </header>
+
+  <main class="workspace">
+    <section class="toolbar" aria-label="Controls">
+      <div class="control-group">
+        <label for="algoSelect">Algorithm</label>
+        <select id="algoSelect">
+          <option value="bfs">BFS (Unweighted)</option>
+          <option value="dijkstra">Dijkstra (Weighted)</option>
+          <option value="astar" selected>A* Search (Weighted)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="modeSelect">Draw Mode</label>
+        <select id="modeSelect">
+          <option value="wall" selected>Wall</option>
+          <option value="weight">Weight (cost 5)</option>
+          <option value="start">Move Start</option>
+          <option value="end">Move End</option>
+        </select>
+      </div>
+
+      <div class="control-group speed-group">
+        <label for="speedRange">Speed</label>
+        <input id="speedRange" type="range" min="1" max="5" value="4">
+      </div>
+
+      <div class="button-row">
+        <button id="visualizeBtn" class="btn-primary" onclick="runSelectedAlgorithm()">Visualize</button>
+        <button id="compareBtn" onclick="compare()">Compare All</button>
+        <button onclick="generateMaze()">Random Maze</button>
+        <button onclick="clearPath()">Clear Path</button>
+        <button onclick="resetGrid()">Reset Grid</button>
+        <button onclick="saveGrid()">Save</button>
+        <button onclick="loadGrid()">Load</button>
+      </div>
+    </section>
+
+    <section class="legend" aria-label="Legend">
+      <span><i class="swatch start"></i> Start</span>
+      <span><i class="swatch end"></i> End</span>
+      <span><i class="swatch wall"></i> Wall</span>
+      <span><i class="swatch weight"></i> Weight (5)</span>
+      <span><i class="swatch visited"></i> Visited</span>
+      <span><i class="swatch path"></i> Shortest Path</span>
+      <span class="hint">Tip: Drag Start/End directly, or hold Shift to paint weights.</span>
+    </section>
+
+    <section class="grid-wrapper">
+      <div id="grid" class="grid" role="grid" aria-label="Pathfinding grid"></div>
+    </section>
+
+    <section id="comparePanel" class="compare-panel hidden" aria-live="polite">
+      <div class="compare-header">
+        <h2>Algorithm Comparison</h2>
+        <button class="btn-small" onclick="closeComparePanel()">Close</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Visited</th>
+              <th>Path Length</th>
+              <th>Path Cost</th>
+              <th>Compute Time (ms)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <p class="compare-note">BFS ignores cell weights and finds the fewest steps; Dijkstra and A* minimize total path cost.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="update.js"></script>
+  <script src="visited.js"></script>
+  <script src="start.js"></script>
+  <script src="performance.js"></script>
+  <script src="drag.js"></script>
+  <script src="load.js"></script>
+  <script src="function.js"></script>
+</body>
+</html>

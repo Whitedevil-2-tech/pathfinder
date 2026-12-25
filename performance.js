@@ -1,6 +1,12 @@
-let t0 = performance.now();
+function measureAlgorithm(algorithmFn) {
+  const t0 = performance.now();
+  const result = algorithmFn();
+  const t1 = performance.now();
+  const elapsedMs = t1 - t0;
 
-// run algo
-
-let t1 = performance.now();
-updateStats(path.length, (t1 - t0).toFixed(2));
+  return {
+    ...result,
+    timeMs: elapsedMs,
+    formattedTime: elapsedMs.toFixed(2)
+  };
+}
